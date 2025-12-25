@@ -70,6 +70,11 @@ The [Elliptic Bitcoin Dataset](https://www.kaggle.com/datasets/ellipticco/ellipt
 - **Licit transactions**: ~42,019 (20.6%)
 - **Unknown transactions**: ~157,205 (77.2%)
 
+### Transaction Graph Visualization
+
+![Bitcoin Transaction Graph](Graph.png)
+*Visualization of the Bitcoin transaction network showing the interconnected nature of transactions in the Elliptic dataset*
+
 ---
 
 ## 📁 Project Structure
@@ -86,6 +91,8 @@ Detecting_Illicit_Transactions/
 │       ├── elliptic_txs_classes.csv
 │       ├── elliptic_txs_features.csv
 │       └── elliptic_txs_edgelist.csv
+├── Graph.png                           # Transaction network visualization
+├── requirements.txt                    # Python dependencies
 ├── kaggle.json                         # Kaggle API credentials
 └── README.md                           # This file
 ```
@@ -104,9 +111,8 @@ Detecting_Illicit_Transactions/
 - **Key Features**:
   - Handles 10:1 class imbalance with weighted classification
   - Temporal train/test split (trains on past, tests on future)
-  - Achieves ~92.9% AUC on test set
-  - Detects 75.7% of "lone-wolf" isolated criminals
-  - Predicts illicit probability for 157K+ unknown transactions
+  - Detects isolated "lone-wolf" criminals
+  - Predicts illicit probability for unknown transactions
 
 #### 3️⃣ **Money Laundering Tracker** (`3_Money_Laundering_Tracker.ipynb`)
 - **Objective**: Improve detection of sophisticated laundering patterns
@@ -139,11 +145,6 @@ Detecting_Illicit_Transactions/
 - **Feature Engineering**: Uses all 165 graph-based features from Elliptic dataset
 - **Temporal Validation**: Splits data by time step to prevent data leakage
 - **Vector Assembly**: Optimizes feature representation for Spark MLlib
-
-**Results**:
-- High AUC (~0.929) demonstrates strong discriminative power
-- Successfully detects isolated "lone-wolf" criminals
-- Provides probability scores for unknown transactions
 
 ### Phase 2: Money Laundering Tracker (GBT)
 
@@ -186,20 +187,28 @@ Detecting_Illicit_Transactions/
 - **Apache Spark 3.0+**
 - **Kaggle Account** (for dataset download)
 
-### Step 1: Install Dependencies
+### Step 1: Clone the Repository
 
 ```bash
-# Install PySpark
-pip install pyspark
-
-# Install Kaggle API
-pip install kaggle
-
-# Install additional dependencies
-pip install pandas numpy matplotlib seaborn
+git clone https://github.com/AMBehroozi/Detecting_Illicit_Transactions.git
+cd Detecting_Illicit_Transactions
 ```
 
-### Step 2: Configure Kaggle API
+### Step 2: Install Dependencies
+
+```bash
+# Install all required packages from requirements.txt
+pip install -r requirements.txt
+```
+
+**Key Dependencies:**
+- `pyspark==4.0.1` - Apache Spark for distributed computing
+- `pandas==2.3.3` - Data manipulation
+- `numpy==2.3.5` - Numerical computing
+- `scikit-learn==1.7.2` - Machine learning utilities
+- `jupyter==1.1.1` - Jupyter notebook environment
+
+### Step 3: Configure Kaggle API
 
 1. Create a Kaggle account at [kaggle.com](https://www.kaggle.com/)
 2. Go to **Account Settings** → **API** → **Create New API Token**
@@ -209,11 +218,11 @@ pip install pandas numpy matplotlib seaborn
    chmod 600 kaggle.json
    ```
 
-### Step 3: Set Environment Variables
+### Step 4: Set Environment Variables
 
 ```bash
 # Set Kaggle credentials
-export KAGGLE_CONFIG_DIR=/path/to/your/project/directory
+export KAGGLE_CONFIG_DIR=$(pwd)
 
 # Verify Spark installation
 spark-submit --version
@@ -250,11 +259,6 @@ Execute `2_Financial_Gatekeeper.ipynb`:
 # 5. Predict on unknown transactions
 ```
 
-**Expected Output**: 
-- Model performance metrics
-- Predictions for unknown transactions
-- Feature importance analysis
-
 ### Step 3: Run Money Laundering Tracker (Phase 2)
 
 Execute `3_Money_Laundering_Tracker.ipynb`:
@@ -267,11 +271,6 @@ Execute `3_Money_Laundering_Tracker.ipynb`:
 # 4. Compare with Random Forest results
 # 5. Identify hard-to-detect fraud patterns
 ```
-
-**Expected Output**:
-- GBT model performance
-- Comparative analysis with Phase 1
-- Enhanced predictions for sophisticated cases
 
 ### Step 4: Run Temporal Pulse (Phase 3)
 
@@ -286,11 +285,6 @@ Execute `4_The_Temporal_Pulse.ipynb`:
 # 5. Correlate with known illicit activity spikes
 ```
 
-**Expected Output**:
-- Anomalous time step identification
-- Network behavior visualizations
-- Early warning signals for coordinated attacks
-
 ---
 
 ## 🛠️ Technologies Used
@@ -302,38 +296,19 @@ Execute `4_The_Temporal_Pulse.ipynb`:
 | **Python** | Primary programming language |
 | **Pandas** | Data manipulation and analysis |
 | **NumPy** | Numerical computing |
-| **Matplotlib/Seaborn** | Data visualization |
+| **Scikit-learn** | Machine learning utilities |
 | **Kaggle API** | Dataset acquisition |
 | **Jupyter Notebooks** | Interactive development environment |
 
 ---
 
-## 📈 Results & Impact
+## 🌐 Real-World Applications
 
-### Key Achievements
-
-🎯 **High Detection Accuracy**
-- AUC of ~0.929 on temporal test set
-- Successfully identifies illicit transactions in highly imbalanced data
-
-🔍 **Lone-Wolf Detection**
-- 75.7% detection rate for isolated criminals
-- Proves model doesn't rely solely on network clustering
-
-🌐 **Unknown Transaction Analysis**
-- Processed 157,000+ unlabeled transactions
-- Provided actionable intelligence for blockchain forensics
-
-⏰ **Temporal Anomaly Detection**
-- Identified coordinated attack periods
-- Early warning system for regulatory bodies
-
-### Real-World Applications
-
-- **Cryptocurrency Exchanges**: Real-time transaction monitoring
-- **Regulatory Compliance**: AML/KYC enforcement for blockchain
-- **Law Enforcement**: Forensic investigation of darknet markets
-- **Risk Management**: Institutional crypto investment protection
+- **Cryptocurrency Exchanges**: Real-time transaction monitoring and risk assessment
+- **Regulatory Compliance**: AML/KYC enforcement for blockchain-based financial services
+- **Law Enforcement**: Forensic investigation of darknet markets and criminal networks
+- **Risk Management**: Institutional cryptocurrency investment protection
+- **Blockchain Analytics**: Enhanced transaction intelligence for forensic investigators
 
 ---
 
@@ -341,7 +316,7 @@ Execute `4_The_Temporal_Pulse.ipynb`:
 
 - [ ] **Graph Neural Networks (GNNs)**: Leverage graph structure more explicitly
 - [ ] **Real-time Streaming**: Adapt pipeline for live transaction monitoring
-- [ ] **Multi-blockchain Support**: Extend to Ethereum, Monero, etc.
+- [ ] **Multi-blockchain Support**: Extend to Ethereum, Monero, and other cryptocurrencies
 - [ ] **Explainability**: Add SHAP/LIME for model interpretability
 - [ ] **Active Learning**: Incorporate analyst feedback to improve labels
 - [ ] **Deep Learning**: Experiment with LSTM for temporal patterns
